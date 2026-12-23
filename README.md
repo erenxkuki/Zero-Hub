@@ -14,12 +14,9 @@ Main hub - **one file, one GET, no workspace files**:
 loadstring(game:HttpGet("https://raw.githubusercontent.com/erenxkuki/Zero-Hub/main/ZeroHub.lua"))()
 ```
 
-Standalone farmers (each is its own single file; no extra UI download):
-
-```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/erenxkuki/Zero-Hub/main/DungeonFarmer.lua"))()
-loadstring(game:HttpGet("https://raw.githubusercontent.com/erenxkuki/Zero-Hub/main/DarkbeardFarmer.lua"))()
-```
+Standalone farmers - each is its own single file and needs no extra UI
+download. Copy the ready-to-use block from Configuration below (it sets the
+config first, then loads the farmer from GitHub).
 
 ## Files
 
@@ -69,35 +66,43 @@ The window has pages for Home, Page and About, and tabs grouping features:
 
 ## Dungeon Farmer configuration
 
-Set before executing on each account:
+Copy this whole block into the executor - it sets the config, then loads the
+farmer from GitHub. Any option left out uses the default shown.
 
 ```lua
 getgenv().DungeonConfig = {
-    Owner = "OwnerAccount",                      -- starter account
+    Owner = "OwnerAccount",                      -- starter account (owner)
     Joins = { "JoinAccount1", "JoinAccount2" },  -- up to 3 (owner + 3 = 4 players)
     Difficulty = "Normal",                       -- "Normal" | "Hard" | "Challenge"
     Weapon = "Melee",                            -- "Melee" | "Sword" | "Blox Fruit"
-    AuraFruit = false,
-    ReturnToHub = true,
-    SpeedTween = 190,
+    AuraFruit = false,                           -- true | false
+    ReturnToHub = true,                          -- true | false
+    SpeedTween = 190,                            -- tween speed
 }
+
+loadstring(game:HttpGet("https://raw.githubusercontent.com/erenxkuki/Zero-Hub/main/DungeonFarmer.lua"))()
 ```
 
 ## Darkbeard Farmer configuration
 
+Copy this whole block into the executor - it sets the config, then loads the
+farmer from GitHub. Any option left out uses the default shown.
+
 ```lua
 getgenv().Settings = {
-    Team = "Marines",
-    Tool = "Melee",
-    TweenSpeed = 260,
-    MaxChestsBeforeHop = 40,
-    UseMethodTeleport = false,
-    SuperFixLag = true,
-    FastAttack = false,
-    AttackSpeed = 0.15,
-    MultiTarget = true,
-    GunSupport = true,
+    Team = "Marines",                -- "Marines" | "Pirates"
+    Tool = "Melee",                  -- "Melee" | "Sword" | "Blox Fruit"
+    TweenSpeed = 260,                -- tween speed
+    MaxChestsBeforeHop = 40,         -- max chests before hopping servers
+    UseMethodTeleport = false,       -- true | false (risky teleport method)
+    SuperFixLag = true,              -- true | false
+    FastAttack = false,              -- true | false
+    AttackSpeed = 0.15,              -- attack delay when Fast Attack is on
+    MultiTarget = true,              -- true | false
+    GunSupport = true,               -- true | false
 }
+
+loadstring(game:HttpGet("https://raw.githubusercontent.com/erenxkuki/Zero-Hub/main/DarkbeardFarmer.lua"))()
 ```
 
 ## Notes
